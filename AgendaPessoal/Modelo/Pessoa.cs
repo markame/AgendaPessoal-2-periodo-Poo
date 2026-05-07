@@ -39,8 +39,22 @@ namespace AgendaPessoal.Modelo
         {
             return "Pessoa Excluida com sucesso";
         }
-        public virtual string Editar()
+        public virtual string Editar(Pessoa pessoa)
         {
+
+            using (var connection = new SqliteConnection(
+                    connectionString))
+            {
+                connection.Open(); 
+                var command = connection.CreateCommand();
+                command.CommandText = @"UPDATE Pessoa SET nome = @nome, sobrenome = @sobrenome, telefone = @telefone, email = @email WHERE id = @id";
+                command.Parameters.AddWithValue("@id", pessoa.Id);
+                command.Parameters.AddWithValue("@nome", pessoa.Nome);
+                command.Parameters.AddWithValue("@sobrenome", pessoa.Sobrenome);
+                command.Parameters.AddWithValue("@telefone", pessoa.Telefone);
+                command.Parameters.AddWithValue("@email", pessoa.Email);
+                command.ExecuteNonQuery();
+            }
             return "Pessoa Editada com sucesso";
         }
         public static List<Pessoa> Listar()

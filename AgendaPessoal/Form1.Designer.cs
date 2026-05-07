@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btAtualiza = new Button();
+            dtgPessoa = new DataGridView();
             button1 = new Button();
             txbEmail = new TextBox();
             txbTelefone = new TextBox();
@@ -40,13 +42,13 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            dtgPessoa = new DataGridView();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dtgPessoa).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
+            panel1.Controls.Add(btAtualiza);
             panel1.Controls.Add(dtgPessoa);
             panel1.Controls.Add(button1);
             panel1.Controls.Add(txbEmail);
@@ -63,6 +65,27 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(670, 649);
             panel1.TabIndex = 0;
+            // 
+            // btAtualiza
+            // 
+            btAtualiza.Location = new Point(428, 290);
+            btAtualiza.Name = "btAtualiza";
+            btAtualiza.Size = new Size(75, 23);
+            btAtualiza.TabIndex = 12;
+            btAtualiza.Text = "Atualizar";
+            btAtualiza.UseVisualStyleBackColor = true;
+            btAtualiza.Visible = false;
+            btAtualiza.Click += btAtualiza_Click;
+            // 
+            // dtgPessoa
+            // 
+            dtgPessoa.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dtgPessoa.Location = new Point(34, 349);
+            dtgPessoa.Name = "dtgPessoa";
+            dtgPessoa.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dtgPessoa.Size = new Size(608, 272);
+            dtgPessoa.TabIndex = 11;
+            dtgPessoa.CellClick += dtgPessoa_CellClick;
             // 
             // button1
             // 
@@ -165,14 +188,6 @@
             label1.TabIndex = 0;
             label1.Text = "Id:";
             // 
-            // dtgPessoa
-            // 
-            dtgPessoa.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtgPessoa.Location = new Point(34, 349);
-            dtgPessoa.Name = "dtgPessoa";
-            dtgPessoa.Size = new Size(608, 272);
-            dtgPessoa.TabIndex = 11;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -202,5 +217,6 @@
         private TextBox txbNome;
         private Button button1;
         private DataGridView dtgPessoa;
+        private Button btAtualiza;
     }
 }
